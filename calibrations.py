@@ -7,3 +7,9 @@ def gaussmeter_uncertainty(V, fullrange = 1): # V in mV
     field = V * fullrange * 0.00105946
     return fullrange * 6.84047979e-06
 
+
+def coil(I):
+    return 1909.6 * I # in G
+
+def coil_uncertainty(I, sigma_I):
+    return np.sqrt((1909.6 * sigma_I) ** 2 + (I * 24.9) ** 2)
