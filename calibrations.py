@@ -14,8 +14,11 @@ def coil(I):
 def coil_uncertainty(I, sigma_I):
     return np.sqrt((1909.6 * sigma_I) ** 2 + (I * 24.9) ** 2)
 
-def new_coil(I):
-    return 1715 * I - 37.8
+def new_coil(I, ignore_offset = False):
+    if ignore_offset:
+        return 1715 * I
+    else:
+        return 1715 * I - 37.8
 
 def new_coil_uncertainty(I, sigma_I):
     return np.sqrt((1715 * sigma_I) ** 2 + (I * 21) ** 2)
