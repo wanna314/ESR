@@ -7,8 +7,8 @@ scope = DSOX1204G()
 # capturing multiple triggers
 start = time.time()
 
-filepath = "data/25/recalibrate2/2.049"
-N = 20
+filepath = "data/31/ESR"
+N = 60
 
 scope.capture_on_trigger(filepath=filepath, num_captures=N, channels=(1, 2), timeout_s=10, downsampling=1)
 
